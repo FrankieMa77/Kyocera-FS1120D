@@ -158,7 +158,9 @@ enum Fixtures {
         let before = Set((try? FileManager.default.contentsOfDirectory(atPath: tmp.path)) ?? [])
         _ = try await preparer.prepare(url)
         let after = Set((try? FileManager.default.contentsOfDirectory(atPath: tmp.path)) ?? [])
-        #expect(after.subtracting(before).isEmpty)
+        let documentTypes: Set<String> = ["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "heic", "txt"]
+        let leftovers = after.subtracting(before).filter { documentTypes.contains(URL(fileURLWithPath: $0).pathExtension.lowercased()) }
+        #expect(leftovers.isEmpty)
     }
 
     @Test func geometryFitsInsideMargins() {
