@@ -1,6 +1,6 @@
 # Kyo Desk
 
-[![Downloads](https://img.shields.io/github/downloads/FrankieMa77/Kyocera-FS1120D/total?label=downloads)](https://github.com/FrankieMa77/Kyocera-FS1120D/releases)
+[![Downloads](https://img.shields.io/github/downloads/FrankieMa77/Kyocera-FS1120D/total?label=downloads&cacheSeconds=3600)](https://github.com/FrankieMa77/Kyocera-FS1120D/releases)
 [![Latest release](https://img.shields.io/github/v/release/FrankieMa77/Kyocera-FS1120D?label=release)](https://github.com/FrankieMa77/Kyocera-FS1120D/releases/latest)
 ![macOS 26 | 27](https://img.shields.io/badge/macOS-26%20%7C%2027-blue?logo=apple)
 ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-555555)
