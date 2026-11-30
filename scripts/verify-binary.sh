@@ -10,7 +10,7 @@ resources="${3:-}"
 [ -f "$bin" ] || { echo "missing file: $bin"; exit 1; }
 
 case "$kind" in
-  swift) allow='__Z|__swift_FORCE_LOAD_|external _\$s|external __availability_version_check ' ;;
+  swift) allow='__Z|__swift_FORCE_LOAD_|external _\$s|external __availability_version_check |external _dispatch_once_f ' ;;
   c) allow='__Z|__swift_FORCE_LOAD_' ;;
   *) echo "unknown kind: $kind"; exit 2 ;;
 esac
