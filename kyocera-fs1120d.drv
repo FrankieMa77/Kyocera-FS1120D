@@ -1,0 +1,46 @@
+#include <font.defs>
+#include <media.defs>
+#include <hp.h>
+
+Font *
+Manufacturer "Kyocera"
+Version 1.0
+Filter application/vnd.cups-raster 50 /Library/Printers/KyoDesk/Filter/rastertokyo
+ModelNumber $HP_LASERJET
+ColorDevice No
+Throughput 20
+HWMargins 18 12 18 12
+
+{
+  ModelName "FS-1120D"
+  Attribute NickName "" "Kyocera FS-1120D, host raster"
+  Attribute 1284DeviceID "" "MFG:Kyocera;MDL:FS-1120D;CMD:PCL5E,PJL;"
+  PCFileName "kyfs1120.ppd"
+
+  *ColorModel Gray/Grayscale k chunky 2
+
+  Resolution k 1 0 0 0 "300dpi/300 DPI"
+  *Resolution k 1 0 0 0 "600dpi/600 DPI"
+
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  *MediaSize A4
+  MediaSize A5
+  MediaSize B5
+  MediaSize EnvISOB5
+  MediaSize Env10
+  MediaSize EnvC5
+  MediaSize EnvDL
+  MediaSize EnvMonarch
+
+  *InputSlot 0 "Default/Printer Default"
+  InputSlot 1 "Cassette/Cassette"
+  InputSlot 2 "Manual/Manual Feed"
+
+  Duplex normal
+
+  Option "KyoEcoPrint/EcoPrint" PickOne AnySetup 10
+  *Choice "Off/Off" ""
+  Choice "On/On" ""
+}

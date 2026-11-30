@@ -1,0 +1,38 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "command.printFiles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Print Files…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напечатать файлы…"
+          }
+        }
+      }
+    },
+    "setup.prompt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kyo Desk needs an administrator name and password to set up the printer."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kyo Desk требуется имя и пароль администратора, чтобы настроить принтер."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

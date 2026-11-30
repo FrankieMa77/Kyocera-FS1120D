@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Require Xcode 26 and the macOS 26 SDK
+        run: |
+          xcodebuild -version
+          sdk="$(xcrun --sdk macosx --show-sdk-version)"
+          echo "macOS SDK $sdk"
+          case "$sdk" in 26.*) ;; *) echo "wrong SDK major: $sdk"; exit 1 ;; esac
+
+      - name: Public content check
+        run: scripts/check-public.sh
+
+      - name: Unit tests
+        working-directory: app
+        run: swift test
+
+      - name: Setup script tests
+        run: scripts/test-setup.sh
+
+      - name: Assemble app
+        run: scripts/make-app.sh
+
+      - name: Build disk image
+        run: scripts/make-dmg.sh
+
+      - name: Upload disk image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disk-image
+          path: |
+            dist/*.dmg
+            dist/*-MANIFEST.txt
+          if-no-files-found: error
